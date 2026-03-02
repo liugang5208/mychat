@@ -1,0 +1,2 @@
+rootProject.name = "Chatbox"
+include ':app'

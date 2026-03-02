@@ -1,0 +1,102 @@
+[
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_add_circle.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_add_circle.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_arrow_down.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_arrow_down.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_settings.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_settings.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_delete.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_delete.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_bg_message_user.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/bg_message_user.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_edit.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_edit.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_placeholder.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_placeholder.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_send.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_send.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_chatbox_logo.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_chatbox_logo.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/layout_item_drawer.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/layout/item_drawer.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_bg_drawer_button.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/bg_drawer_button.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_image.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_image.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_search.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_search.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/layout_activity_main.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_info.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_info.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_bg_input.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/bg_input.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_help.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_help.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_web.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_web.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_bg_model_selector.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/bg_model_selector.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/layout_item_chat_message.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/layout/item_chat_message.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_setting_outline.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_setting_outline.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_menu.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_menu.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_add.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_add.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_more.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_more.xml"
+    },
+    {
+        "merged": "com.example.chatbox.app-merged_res-20:/drawable_ic_person.xml.flat",
+        "source": "com.example.chatbox.app-main-22:/drawable/ic_person.xml"
+    }
+]
