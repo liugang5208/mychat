@@ -86,7 +86,11 @@ class MainDrawer extends StatelessWidget {
                   return ListTile(
                     dense: true,
                     selected: selected,
-                    leading: Icon(c.leading, size: 18, color: Colors.grey.shade700),
+                    leading: Icon(
+                      c.leading,
+                      size: 18,
+                      color: Colors.grey.shade700,
+                    ),
                     title: Text(
                       c.title,
                       style: TextStyle(
@@ -97,18 +101,21 @@ class MainDrawer extends StatelessWidget {
                     trailing: c.starred
                         ? IconButton(
                             onPressed: () => state.toggleConversationStar(c.id),
-                            icon: const Icon(Icons.star, color: Color(0xFF2563EB)),
+                            icon: const Icon(
+                              Icons.star,
+                              color: Color(0xFF2563EB),
+                            ),
                             iconSize: 18,
                             visualDensity: VisualDensity.compact,
                           )
                         : c.hasOverflow
-                            ? IconButton(
-                                onPressed: () {},
-                                icon: const Icon(Icons.more_horiz),
-                                iconSize: 18,
-                                visualDensity: VisualDensity.compact,
-                              )
-                            : null,
+                        ? IconButton(
+                            onPressed: () {},
+                            icon: const Icon(Icons.more_horiz),
+                            iconSize: 18,
+                            visualDensity: VisualDensity.compact,
+                          )
+                        : null,
                     onTap: () {
                       state.selectConversation(c.id);
                       Navigator.of(context).pop();
@@ -125,7 +132,10 @@ class MainDrawer extends StatelessWidget {
                   _WideActionButton(
                     icon: Icons.add_circle_outline,
                     label: '新对话',
-                    onPressed: () {},
+                    onPressed: () {
+                      state.createConversation();
+                      Navigator.of(context).pop();
+                    },
                   ),
                   const SizedBox(height: 10),
                   _WideActionButton(
@@ -209,4 +219,3 @@ class _WideActionButton extends StatelessWidget {
     );
   }
 }
-

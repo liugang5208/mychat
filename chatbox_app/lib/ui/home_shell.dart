@@ -13,6 +13,7 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   final TextEditingController _controller = TextEditingController();
+  String _messageQuery = '';
 
   @override
   void dispose() {
@@ -20,11 +21,77 @@ class _HomeShellState extends State<HomeShell> {
     super.dispose();
   }
 
+  Future<void> _renameConversation(
+    BuildContext context,
+    AppState state,
+    String conversationId,
+    String currentTitle,
+  ) async {
+    final controller = TextEditingController(text: currentTitle);
+    final next = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('修改会话标题'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(hintText: '输入新的标题'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(controller.text),
+            child: const Text('保存'),
+          ),
+        ],
+      ),
+    );
+    if (next == null || next.trim().isEmpty) return;
+    state.renameConversation(conversationId, next);
+  }
+
+  Future<void> _updateMessageQuery(BuildContext context) async {
+    final controller = TextEditingController(text: _messageQuery);
+    final next = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('搜索当前会话'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(hintText: '输入关键词'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(controller.text),
+            child: const Text('搜索'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || next == null) return;
+    setState(() => _messageQuery = next);
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = AppStateScope.of(context);
     final conversation = state.selectedConversation;
-    final messages = state.messagesFor(conversation.id);
+    final generating = state.isGeneratingFor(conversation.id);
+    final allMessages = state.messagesFor(conversation.id);
+    final query = _messageQuery.trim().toLowerCase();
+    final messages = query.isEmpty
+        ? allMessages
+        : allMessages
+              .where((m) => m.text.toLowerCase().contains(query))
+              .toList();
 
     return Scaffold(
       drawer: const MainDrawer(),
@@ -45,19 +112,24 @@ class _HomeShellState extends State<HomeShell> {
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
             const SizedBox(width: 6),
-            Icon(Icons.edit, size: 18, color: Colors.grey.shade600),
+            InkWell(
+              onTap: () => _renameConversation(
+                context,
+                state,
+                conversation.id,
+                conversation.title,
+              ),
+              child: Icon(Icons.edit, size: 18, color: Colors.grey.shade600),
+            ),
           ],
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () => _updateMessageQuery(context),
             icon: const Icon(Icons.search),
           ),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.more_horiz),
-          ),
+          IconButton(onPressed: () {}, icon: const Icon(Icons.more_horiz)),
         ],
       ),
       body: Column(
@@ -66,8 +138,7 @@ class _HomeShellState extends State<HomeShell> {
             child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
               itemCount: messages.length,
-              separatorBuilder: (context, index) =>
-                  const SizedBox(height: 12),
+              separatorBuilder: (context, index) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final m = messages[index];
                 if (m.role == ChatRole.system) {
@@ -120,42 +191,67 @@ class _HomeShellState extends State<HomeShell> {
                               if (modelId != null) state.selectModel(modelId);
                               return;
                             }
-                            state.sendMessage(
-                              conversationId: conversation.id,
-                              text: text,
-                            );
+                            try {
+                              await state.sendMessage(
+                                conversationId: conversation.id,
+                                text: text,
+                              );
+                            } catch (e) {
+                              if (!context.mounted) return;
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('发送失败：$e')),
+                              );
+                            }
                           },
                           borderRadius: BorderRadius.circular(18),
                           child: Container(
                             width: 36,
                             height: 36,
                             decoration: BoxDecoration(
-                              color: Colors.grey.shade300,
+                              color: generating
+                                  ? Colors.blue.shade100
+                                  : Colors.grey.shade300,
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.arrow_upward, size: 18),
+                            child: Icon(
+                              generating
+                                  ? Icons.hourglass_top
+                                  : Icons.arrow_upward,
+                              size: 18,
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 10),
+                  if (_messageQuery.trim().isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        children: [
+                          Text(
+                            '搜索：$_messageQuery',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey.shade700,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          InkWell(
+                            onTap: () => setState(() => _messageQuery = ''),
+                            child: const Icon(Icons.close, size: 16),
+                          ),
+                        ],
+                      ),
+                    ),
                   Row(
                     children: [
-                      _RoundIconButton(
-                        icon: Icons.add,
-                        onPressed: () {},
-                      ),
+                      _RoundIconButton(icon: Icons.add, onPressed: () {}),
                       const SizedBox(width: 8),
-                      _RoundIconButton(
-                        icon: Icons.language,
-                        onPressed: () {},
-                      ),
+                      _RoundIconButton(icon: Icons.language, onPressed: () {}),
                       const SizedBox(width: 8),
-                      _RoundIconButton(
-                        icon: Icons.settings,
-                        onPressed: () {},
-                      ),
+                      _RoundIconButton(icon: Icons.settings, onPressed: () {}),
                       const Spacer(),
                       Text(
                         '↑ 57',
@@ -205,10 +301,7 @@ class _HomeShellState extends State<HomeShell> {
                   const SizedBox(height: 6),
                   Text(
                     'AI 生成的内容可能不准确，请核实重要信息。',
-                    style: TextStyle(
-                      color: Colors.grey.shade500,
-                      fontSize: 11,
-                    ),
+                    style: TextStyle(color: Colors.grey.shade500, fontSize: 11),
                   ),
                 ],
               ),
@@ -250,16 +343,19 @@ class _ChatBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final isUser = message.role == ChatRole.user;
     final bubbleColor = isUser ? const Color(0xFFF3F4F6) : Colors.white;
-    final align = isUser ? Alignment.centerLeft : Alignment.centerLeft;
+    final align = isUser ? Alignment.centerRight : Alignment.centerLeft;
 
     return Align(
       alignment: align,
       child: Row(
+        mainAxisAlignment: isUser
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Avatar(isUser: isUser),
-          const SizedBox(width: 10),
-          Expanded(
+          if (!isUser) _Avatar(isUser: isUser),
+          if (!isUser) const SizedBox(width: 10),
+          Flexible(
             child: Container(
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
               decoration: BoxDecoration(
@@ -290,7 +386,7 @@ class _ChatBubble extends StatelessWidget {
                     const SizedBox(height: 8),
                   ],
                   Text(
-                    message.text,
+                    message.isStreaming ? '${message.text}▌' : message.text,
                     style: const TextStyle(fontSize: 14, height: 1.35),
                   ),
                   if (message.metaSubtitle != null) ...[
@@ -318,6 +414,8 @@ class _ChatBubble extends StatelessWidget {
               ),
             ),
           ),
+          if (isUser) const SizedBox(width: 10),
+          if (isUser) _Avatar(isUser: isUser),
         ],
       ),
     );

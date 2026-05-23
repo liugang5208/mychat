@@ -131,10 +131,24 @@ class _ModelList extends StatelessWidget {
   Widget build(BuildContext context) {
     final q = query.trim().toLowerCase();
     final filtered = state.models.where((m) {
+      if (!state.isProviderConfigured(m.providerId)) return false;
       if (onlyFavorites && !m.favorite) return false;
       if (q.isEmpty) return true;
       return m.name.toLowerCase().contains(q);
     }).toList();
+
+    if (filtered.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Text(
+            '暂无可用模型，请先在 设置 -> 模型提供方 中配置 API Host(url) 和 API Key',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+          ),
+        ),
+      );
+    }
 
     final byProvider = <String, List<ModelInfo>>{};
     for (final m in filtered) {
@@ -301,4 +315,3 @@ class _Badge extends StatelessWidget {
     );
   }
 }
-

@@ -6,8 +6,10 @@ import 'ui/settings/model_providers_page.dart';
 import 'ui/settings/provider_config_page.dart';
 import 'ui/settings/setting_page.dart';
 
-void main() {
-  runApp(ChatboxApp(state: AppState.seeded()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final state = await AppState.loadFromLocal();
+  runApp(ChatboxApp(state: state));
 }
 
 class ChatboxApp extends StatelessWidget {
